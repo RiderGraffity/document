@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style-position: inside;
+            padding: 0;
+            max-width: 1000px;
+        }
+
+        li {
+            padding: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .selected {
+            background-color: orange;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Список книг</h2>
+
+    <ul id="bookList">
+        <li>"JavaScript for Kids: A Playful Introduction to Programming" by Nick Morgan</li>
+        <li>"Eloquent JavaScript: A Modern Introduction to Programming" by Marijn Haverbeke</li>
+        <li>"JavaScript: The Good Parts" by Douglas Crockford</li>
+        <li>"Programming JavaScript Applications" by Eric Elliott</li>
+        <li>"Effective JavaScript" by David Herman</li>
+        <li>"JavaScript: The Definitive Guide" by David Flanagan</li>
+        <li>"You Don't Know JS" by Kyle Simpson</li>
+    </ul>
+
+    <script>
+        const books = document.querySelectorAll("#bookList li");
+
+        books.forEach(book => {
+            book.addEventListener("click", () => {
+
+                books.forEach(item => {
+                    item.classList.remove("selected");
+                });
+
+                book.classList.add("selected");
+            });
+        });
+    </script>
+
+</body>
+</html>
